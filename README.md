@@ -90,8 +90,17 @@ Hvert hold er et opslag på sedlen:
 | `data-interval="1"` | Hver uge |
 | `data-interval="2"` | Hver anden uge |
 | `data-anker="last-fr"` med `data-interval="0"` | Sidste fredag i måneden, brugt til Fredagsbaren |
+| `data-slut="2027-02-25"` | Sidste gang. Opslaget forsvinder af sig selv dagen efter. |
 
 Kører der ingen hold på en dag, skriver `tavle.js` selv "Ingen faste hold denne dag" på sedlen.
+
+Har et forløb et fast antal gange, skal `data-slut` sættes til den sidste dato. Står der ikke noget, bliver opslaget på tavlen for evigt. Et introscenarie over fire torsdage ser sådan ud:
+
+```html
+<li class="post" data-anker="2027-01-14" data-interval="2" data-slut="2027-02-25">
+```
+
+I kalenderen svarer det til `COUNT=4` i en `RRULE`. Tæl frem fra `DTSTART` med intervallet. Den sidste dato er den der skal stå.
 
 ### Hvor tallene kommer fra
 

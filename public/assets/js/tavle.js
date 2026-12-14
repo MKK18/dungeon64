@@ -64,6 +64,18 @@
         else paa = Math.round((ugeStart(dato) - ugeStart(a)) / 604800000) % iv === 0;
       }
 
+      /* Et forloeb med et fast antal gange skal gaa af sig selv. Uden
+         data-slut bliver det staaende paa tavlen for evigt, og saa er
+         det en frivillig der skal huske at fjerne det. Det er praecis
+         den fejl der lod MtG-draften staa efter sidste spilgang. */
+      var slut = post.getAttribute('data-slut');
+      if (paa && slut) {
+        var sd = slut.split('-');
+        var sidste = new Date(+sd[0], +sd[1] - 1, +sd[2]);
+        var dagKun = new Date(dato.getFullYear(), dato.getMonth(), dato.getDate());
+        if (dagKun > sidste) paa = false;
+      }
+
       if (paa) koerer++; else post.hidden = true;
     }
 
